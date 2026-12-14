@@ -234,6 +234,50 @@ a.btn{text-decoration:none;display:inline-block}
 .tgl.is-off > span{color:var(--muted);text-decoration:line-through}
 @media (prefers-reduced-motion:reduce){.tgl input,.tgl input::after{transition:none}}
 
+/* Limpeza guiada */
+.clean-list{display:flex;flex-direction:column;gap:12px}
+.clean-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.clean-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 10px;flex-wrap:wrap}
+.clean-head h3{margin:0;font-size:17px}
+.clean-freq{font:600 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.clean-intro{margin:0;font-size:14.5px;color:var(--muted);line-height:1.45}
+.clean-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.clean-status{font-size:12.5px;font-family:var(--font-mono);color:var(--muted)}
+.clean-card.ok .clean-status{color:var(--ok)}
+.clean-card.todo .clean-status{color:var(--warn);font-weight:600}
+.clean-player{display:flex;flex-direction:column;gap:12px}
+.cp-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cp-title{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cp-title b{font-size:17px}
+.cp-title span{font:12px var(--font-mono);color:var(--muted)}
+.cp-dots{display:flex;gap:5px;flex-wrap:wrap}
+.cp-dots span{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.cp-dots .on{background:var(--accent)}
+.cp-dots .cur{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.cp-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 18px;display:flex;flex-direction:column;gap:14px;min-height:200px}
+.cp-num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font:600 17px var(--font-mono)}
+.cp-text{margin:0;font-size:19px;line-height:1.45;text-wrap:pretty}
+.cp-warn{margin:0;font-size:14.5px;line-height:1.45;padding:10px 12px;border-radius:8px;background:var(--accent-soft)}
+.cp-warn b{color:var(--warn)}
+.cp-tip{margin:0;font-size:14px;color:var(--muted);line-height:1.45}
+.cp-big{margin:0;font-size:22px;font-family:var(--font-display)}
+.cp-big b{color:var(--accent);font-weight:400}
+.cp-sol{display:flex;flex-direction:column;gap:8px}
+.sol-opt{display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.sol-opt span{font-size:13.5px;color:var(--muted)}
+.sol-opt.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.sol-opt.on span{color:var(--ink)}
+.sol-opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cp-timer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.cp-timer .clock{font-size:32px}
+.cp-long-info{font-size:14.5px;line-height:1.45;flex:1 1 200px;min-width:0}
+.cp-nav{display:flex;gap:10px}
+.cp-nav .btn{flex:1}
+.cp-done .cp-num{background:var(--ok);color:var(--paper)}
+.clean-resume{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.tab .ic{position:relative}
+.tab.has-dot .ic::after{content:"";position:absolute;top:3px;right:12px;width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 2px var(--paper)}
+
 /* Ajustes */
 .callout{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:12px 14px;font-size:14.5px;line-height:1.5;margin:0 0 6px}
 .callout b{color:var(--accent)}
@@ -297,6 +341,7 @@ html{scroll-behavior:smooth}
   <a href="#familia" data-tab="ferramentas">Menu da família</a>
   <a href="#calculadora" data-tab="ferramentas">Calculadora</a>
   <a href="#maquina" data-tab="ferramentas">Minha máquina</a>
+  <a href="#limpeza" data-tab="ferramentas">Limpeza</a>
   <a href="#ajustes" data-tab="ferramentas">Ajustes</a>
 </nav>
 
@@ -773,6 +818,10 @@ html{scroll-behavior:smooth}
     <dd>A luz de limpeza acende a cada <span class="num">15 L</span> de água.<small>Descalcifique com pastilha, ácido cítrico (50 g em 1 L de água morna) ou vinagre, seguindo a seção 4 do manual.</small></dd>
   </dl></div>
   </div>
+</section>
+
+<section id="limpeza" data-tab="ferramentas">
+  <div class="sec-head"><h2>Limpeza</h2><span class="sec-note">passo a passo da ECM90</span></div>
 </section>
 
 <section id="ajustes" data-tab="ferramentas">
@@ -1302,6 +1351,274 @@ html{scroll-behavior:smooth}
   });
 
   apply(); syncList(); load();
+})();
+</script>
+<script>
+/* ---------- Limpeza guiada (Expert ECM90) ---------- */
+(function(){
+  if(document.documentElement.classList.contains('familia')) return;
+  var root=document.getElementById('limpeza'); if(!root) return;
+  var KEY_DONE='cafe-do-gui:limpeza', KEY_RUN='cafe-do-gui:limpeza-andamento', KEY_SOL='cafe-do-gui:solucao', KEY_GRIND='cafe-do-gui:ponto-anotado';
+  var SOL={
+    pastilha:{nome:'Pastilha descalcificante',txt:'1 L de água morna + 1 pastilha'},
+    citrico:{nome:'Ácido cítrico',txt:'1 L de água morna + 50 g de ácido cítrico'},
+    vinagre:{nome:'Vinagre branco de álcool',txt:'500 ml de água morna + 500 ml de vinagre'}
+  };
+  var R=[
+    {id:'uso',titulo:'Depois de cada café',freq:'a cada uso',dias:null,
+     intro:'Leva menos de um minuto e evita que o óleo do café grude no cabeçote.',
+     passos:[
+      {t:'Retire o porta-filtro, descarte a borra e enxágue o filtro em água corrente.'},
+      {t:'Sem o porta-filtro, toque em <b>Espresso manual</b> e deixe a água correr uns 3 segundos. Toque de novo para parar.',timer:3},
+      {t:'Se usou o vapor: passe um pano úmido na haste logo em seguida, com o tubo sobre a bandeja, e gire o seletor para <b>Água quente</b> por 2 segundos. Volte para <b>Off</b>.',timer:2},
+      {t:'Guarde o porta-filtro fora da máquina.',aviso:'Não deixe o porta-filtro encaixado com a máquina desligada: isso danifica o selo de silicone do cabeçote.'}
+     ]},
+    {id:'dia',titulo:'Fim do dia',freq:'diária',dias:1,
+     intro:'A limpeza do guia rápido: lavar as peças e esvaziar a bandeja.',
+     passos:[
+      {t:'Passe água pelo cabeçote: toque em <b>Espresso manual</b>, deixe a água correr e toque de novo para parar.'},
+      {t:'Retire o filtro do porta-filtro usando a ponta da escova de limpeza.'},
+      {t:'Lave filtro, porta-filtro e leiteira com água morna.',dica:'Os filtros e a leiteira podem ir na lava-louças.'},
+      {t:'Olhe o indicador da bandeja de gotejamento. Se estiver acima da grade, esvazie.'},
+      {t:'Retire, lave e seque a bandeja e a grade.'},
+      {t:'Confira o reservatório de água. Se precisar, lave com água e sabão neutro.',aviso:'Nunca mergulhe a máquina em água nem use produtos abrasivos.'}
+     ]},
+    {id:'semana',titulo:'Cabeçote e selo',freq:'semanal',dias:7,
+     intro:'Tira o pó que fica preso no chuveiro e na borracha do cabeçote.',
+     passos:[
+      {t:'Sem o porta-filtro, toque em <b>Espresso 1 dose</b> e espere a água parar por completo.'},
+      {t:'Com a escova de limpeza, esfregue a parte de dentro do cabeçote e o selo de silicone.'},
+      {t:'Passe um pano úmido no cabeçote.'}
+     ]},
+    {id:'moedor',titulo:'Limpeza do moedor',freq:'a cada 1–2 meses',dias:45,
+     intro:'Remove o óleo e o pó velho das mós. Separe a escova e um pote fechado para os grãos.',
+     passos:[
+      {t:'Anote o ponto de moagem que você usa hoje. No fim, você volta para ele.',ponto:true},
+      {t:'Gire o recipiente de grãos totalmente no sentido anti-horário e retire. Guarde os grãos num pote fechado.'},
+      {t:'Limpe o recipiente de grãos com a escova de limpeza.'},
+      {t:'Retire os grãos que ficaram em cima da mó superior.'},
+      {t:'Encaixe o recipiente vazio e toque em <b>Moagem 1</b> ou <b>2 doses</b>. Repita até não sair mais pó.',aviso:'Sem o recipiente encaixado, os botões de moagem piscam e o moedor não liga.'},
+      {t:'Desligue a máquina e tire da tomada.'},
+      {t:'Retire o recipiente. Levante a alça da mó superior, gire no sentido anti-horário e tire a mó.',aviso:'Não lave a mó superior com água.'},
+      {t:'Escove a câmara e o colar de moagem.'},
+      {t:'Encaixe só o recipiente vazio, ainda sem a mó superior. Ligue na tomada e ligue a máquina.'},
+      {t:'Toque em <b>Moagem</b> para soltar o que sobrou. Escove os resíduos e repita até não sair mais pó.',aviso:'Não coloque água nem nenhum líquido na câmara de moagem.'},
+      {t:'Desligue a máquina e tire da tomada de novo.'},
+      {t:'Escove o suporte e a saída de moagem. Passe um pano úmido e depois um pano seco.'},
+      {t:'Recoloque a mó superior, alinhada com o colar.',aviso:'Se a mó ficar desalinhada, o pó sai grosso.'},
+      {t:'Encaixe o recipiente de grãos, devolva os grãos e volte ao ponto que você anotou.',volta:true}
+     ]},
+    {id:'haste',titulo:'Haste de vapor e filtros',freq:'a cada 2–3 meses',dias:75,
+     intro:'Fica 8 horas de molho. Comece à noite e termine de manhã.',
+     passos:[
+      {t:'Prepare a solução descalcificante na leiteira, com água morna.',solucao:true},
+      {t:'Coloque os dois filtros (1 e 2 doses) dentro da leiteira.'},
+      {t:'Mergulhe a haste de vapor na leiteira, com a leiteira apoiada sobre a bandeja. Deixe de molho por 8 horas.',longo:8*3600},
+      {t:'Retire a leiteira e lave tudo até não sobrar solução.'},
+      {t:'Limpe a haste de vapor com esponja ou pano.'},
+      {t:'Gire o seletor para <b>Água quente</b> e deixe a água passar pela haste por 40 segundos. Depois volte para <b>Off</b>.',timer:40},
+      {t:'Encaixe o filtro de 1 dose no porta-filtro e o porta-filtro no cabeçote. Toque em <b>Espresso 1 dose</b> e espere a água parar.'},
+      {t:'Repita com o filtro de 2 doses.'}
+     ]},
+    {id:'descal',titulo:'Descalcificação',freq:'quando a luz de limpeza acender',dias:null,luz:true,
+     intro:'A luz acende a cada 15 L de água e só apaga quando você termina este processo. Separe dois recipientes de 1 litro.',
+     passos:[
+      {t:'Prepare a solução descalcificante e encha o reservatório com ela.',solucao:true},
+      {t:'Encaixe o reservatório. Coloque um recipiente de 1 L sob o cabeçote e outro sob o tubo de água/vapor.'},
+      {t:'Ligue a máquina.'},
+      {t:'Pressione e segure <b>ao mesmo tempo</b> os botões Espresso 1 dose, Espresso 2 doses e Espresso manual.'},
+      {t:'Espere a luz de descalcificação piscar, com Liga/Desliga e a luz de água/vapor acesos e os outros botões apagados. Um bipe confirma o início.'},
+      {t:'Gire o seletor para <b>Vapor</b>. Liga/Desliga e a luz de água/vapor começam a piscar.'},
+      {t:'Aguarde 2 minutos enquanto a solução passa pelo cabeçote e pelo tubo.',timer:120},
+      {t:'Quando tocar o bipe e o Liga/Desliga acender, gire o seletor para <b>Off</b>.'},
+      {t:'Retire o reservatório, lave em água corrente até tirar toda a solução e encha com água potável.'},
+      {t:'Esvazie e lave os recipientes. Coloque de novo sob o cabeçote e sob o tubo.'},
+      {t:'Gire o seletor para <b>Água</b>. Aguarde 2 minutos enquanto a água limpa o sistema.',timer:120},
+      {t:'No bipe, a luz de descalcificação apaga. Gire o seletor para <b>Off</b>. A máquina volta ao normal.'}
+     ]},
+    {id:'bico',titulo:'Desentupir o bico de vapor',freq:'quando precisar',dias:null,
+     intro:'Para quando o vapor sai fraco ou torto. Separe o pino de limpeza mais grosso.',
+     passos:[
+      {t:'Desligue a máquina, tire da tomada e espere esfriar por completo.'},
+      {t:'Passe um pano úmido por fora. Limpe o reservatório, o recipiente de grãos, a bandeja e a grade.'},
+      {t:'Enfie o pino de limpeza mais grosso no furo do bico da haste de vapor.'},
+      {t:'Ligue a máquina, gire o seletor para <b>Água quente</b> e deixe passar por 40 segundos.',timer:40},
+      {t:'Gire o seletor para <b>Off</b>. Se continuar entupido, tire o bico e deixe na solução descalcificante.'}
+     ]}
+  ];
+  var byId={}; R.forEach(function(r){byId[r.id]=r;});
+  function get(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}}
+  function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+  function daysSince(iso){return Math.floor((Date.now()-new Date(iso).getTime())/864e5);}
+  function fmtDia(iso){var d=new Date(iso);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');}
+  function fmtHora(ms){var d=new Date(ms);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+  function status(r){
+    var done=get(KEY_DONE,{})[r.id];
+    if(!done) return {cls:r.dias?'todo':'', txt:'Nenhuma vez registrada'};
+    var d=daysSince(done), quando=d===0?'hoje':d===1?'ontem':'há '+d+' dias';
+    if(r.dias&&d>=r.dias) return {cls:'todo',txt:'Hora de fazer · última '+quando};
+    return {cls:'ok',txt:'Feito '+quando+' ('+fmtDia(done)+')'};
+  }
+  // sinal na aba Ferramentas quando algo periódico está atrasado
+  function badge(){
+    var late=R.some(function(r){return r.dias&&r.dias>1&&status(r).cls==='todo';});
+    var t=document.getElementById('tab-ferramentas'); if(t) t.classList.toggle('has-dot',late);
+  }
+
+  var listBox=el('div','clean-list'), player=el('div','clean-player'); player.hidden=true;
+  root.appendChild(listBox); root.appendChild(player);
+
+  function renderList(){
+    listBox.innerHTML='';
+    R.forEach(function(r){
+      var st=status(r), c=el('div','clean-card'+(st.cls?' '+st.cls:''));
+      var head=el('div','clean-head');
+      head.appendChild(el('h3',null,r.titulo));
+      head.appendChild(el('span','clean-freq',r.freq));
+      c.appendChild(head);
+      c.appendChild(el('p','clean-intro',r.intro));
+      var foot=el('div','clean-foot');
+      foot.appendChild(el('span','clean-status',st.txt));
+      var b=el('button','btn','Começar · '+r.passos.length+' passos'); b.type='button';
+      b.addEventListener('click',function(){start(r.id,0);});
+      foot.appendChild(b); c.appendChild(foot);
+      listBox.appendChild(c);
+    });
+    badge();
+  }
+
+  // ----- player -----
+  var cur=null, idx=0, tick=null, lock=null, actx=null;
+  function beep(n){
+    try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+      for(var i=0;i<(n||1);i++){var o=actx.createOscillator(),g=actx.createGain(),t0=actx.currentTime+i*0.22;o.frequency.value=880;o.connect(g);g.connect(actx.destination);
+        g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.25,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.18);o.start(t0);o.stop(t0+0.2);}
+    }catch(e){}
+    try{navigator.vibrate&&navigator.vibrate([120,80,120]);}catch(e){}
+  }
+  function wake(on){try{if(on&&navigator.wakeLock&&!lock)navigator.wakeLock.request('screen').then(function(l){lock=l;}).catch(function(){});if(!on&&lock){lock.release().catch(function(){});lock=null;}}catch(e){}}
+
+  function start(id,i){
+    cur=byId[id]; idx=i||0; var prevRun=get(KEY_RUN,{}); put(KEY_RUN,{id:id,i:idx,t:prevRun.id===id?prevRun.t:null});
+    listBox.hidden=true; player.hidden=false; wake(true); draw();
+    root.scrollIntoView({block:'start'});
+  }
+  function exit(){
+    clearInterval(tick); wake(false); cur=null; player.hidden=true; listBox.hidden=false; renderList();
+  }
+  function save(extra){var run=get(KEY_RUN,{});run.id=cur.id;run.i=idx;for(var k in extra)run[k]=extra[k];put(KEY_RUN,run);}
+
+  function draw(){
+    clearInterval(tick);
+    var p=cur.passos[idx], n=cur.passos.length;
+    player.innerHTML='';
+    var top=el('div','cp-top');
+    var back=el('button','btn ghost','Sair'); back.type='button';
+    back.addEventListener('click',function(){exit();});
+    top.appendChild(el('div','cp-title','<b>'+cur.titulo+'</b><span>Passo '+(idx+1)+' de '+n+'</span>'));
+    top.appendChild(back); player.appendChild(top);
+    var dots=el('div','cp-dots'); for(var k=0;k<n;k++){var d=el('span',k<idx?'on':k===idx?'cur':'');dots.appendChild(d);} player.appendChild(dots);
+
+    var card=el('div','cp-card');
+    card.appendChild(el('div','cp-num',String(idx+1)));
+    card.appendChild(el('p','cp-text',p.t));
+    if(p.aviso) card.appendChild(el('p','cp-warn','<b>Importante:</b> '+p.aviso));
+    if(p.dica) card.appendChild(el('p','cp-tip',p.dica));
+
+    if(p.solucao){
+      var sel=get(KEY_SOL,'citrico'), box=el('div','cp-sol');
+      Object.keys(SOL).forEach(function(k){
+        var b=el('button','sol-opt'+(k===sel?' on':''),'<b>'+SOL[k].nome+'</b><span>'+SOL[k].txt+'</span>'); b.type='button';
+        b.setAttribute('aria-pressed',k===sel);
+        b.addEventListener('click',function(){put(KEY_SOL,k);draw();});
+        box.appendChild(b);
+      });
+      card.appendChild(box);
+    }
+    if(p.ponto){
+      var f=el('div','field'); f.innerHTML='<label for="cp-ponto">Ponto de moagem atual</label><input id="cp-ponto" type="number" inputmode="numeric" min="0" max="30" placeholder="Ex.: 12">';
+      card.appendChild(f);
+      var inp=f.querySelector('input'); var v=get(KEY_GRIND,''); if(v!=='') inp.value=v;
+      inp.addEventListener('input',function(){put(KEY_GRIND,inp.value);});
+    }
+    if(p.volta){
+      var pv=get(KEY_GRIND,'');
+      card.appendChild(el('p','cp-big',pv!==''?'Volte para o ponto <b>'+pv+'</b>':'Volte para o ponto que você usava'));
+    }
+    if(p.timer) card.appendChild(timerBox(p.timer));
+    if(p.longo) card.appendChild(longBox(p.longo));
+    player.appendChild(card);
+
+    var nav=el('div','cp-nav');
+    var prev=el('button','btn ghost','Voltar'); prev.type='button'; prev.disabled=idx===0;
+    prev.addEventListener('click',function(){idx--;save({});draw();});
+    var last=idx===n-1, next=el('button','btn',last?'Concluir limpeza':'Feito, próximo passo'); next.type='button';
+    next.addEventListener('click',function(){
+      if(last){finish();return;}
+      idx++; save({}); draw(); player.scrollIntoView({block:'start'});
+    });
+    nav.appendChild(prev); nav.appendChild(next); player.appendChild(nav);
+  }
+
+  function timerBox(sec){
+    var box=el('div','cp-timer'), clock=el('span','clock',fmt(sec)), b=el('button','btn ghost','Iniciar '+fmt(sec)); b.type='button';
+    var t0=null;
+    function fmt(s){s=Math.max(0,Math.ceil(s));return s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s+' s';}
+    b.addEventListener('click',function(){
+      if(t0){clearInterval(tick);t0=null;clock.textContent=fmt(sec);clock.className='clock';b.textContent='Iniciar '+fmt(sec);return;}
+      t0=Date.now(); b.textContent='Parar';
+      tick=setInterval(function(){
+        var left=sec-(Date.now()-t0)/1000; clock.textContent=fmt(left);
+        if(left<=0){clearInterval(tick);t0=null;clock.textContent='Pronto';clock.className='clock ok';b.textContent='Iniciar de novo';beep(3);}
+      },200);
+    });
+    box.appendChild(clock); box.appendChild(b); return box;
+  }
+  function longBox(sec){
+    var box=el('div','cp-timer cp-long'), info=el('span','cp-long-info'), b=el('button','btn ghost'); b.type='button';
+    function paint(){
+      var run=get(KEY_RUN,{}), t=run.id===cur.id&&run.t;
+      if(!t){info.innerHTML='Toque em Começar molho quando colocar a haste na solução.';b.textContent='Começar molho';return;}
+      var end=t+sec*1000, left=end-Date.now();
+      if(left<=0){info.innerHTML='<b>Molho concluído.</b> Pode seguir.';b.textContent='Recomeçar molho';return;}
+      var h=Math.floor(left/36e5), m=Math.ceil((left%36e5)/6e4);
+      info.innerHTML='Pronto às <b>'+fmtHora(end)+'</b> · faltam '+(h?h+' h ':'')+m+' min. Pode fechar o app: ele lembra onde você parou.';
+      b.textContent='Recomeçar molho';
+    }
+    b.addEventListener('click',function(){save({t:Date.now()});paint();});
+    paint(); tick=setInterval(paint,30000);
+    box.appendChild(info); box.appendChild(b); return box;
+  }
+  function finish(){
+    var done=get(KEY_DONE,{}); done[cur.id]=new Date().toISOString(); put(KEY_DONE,done);
+    try{localStorage.removeItem(KEY_RUN);}catch(e){}
+    var r=cur; clearInterval(tick); wake(false);
+    player.innerHTML='';
+    var c=el('div','cp-card cp-done');
+    c.appendChild(el('div','cp-num','✓'));
+    c.appendChild(el('p','cp-text','<b>'+r.titulo+'</b> registrada em '+fmtDia(done[r.id])+'.'));
+    if(r.dias) c.appendChild(el('p','cp-tip','Próxima: '+(r.dias===1?'amanhã':'daqui a uns '+r.dias+' dias')+'.'));
+    if(r.luz) c.appendChild(el('p','cp-tip','A luz de limpeza só volta a acender depois de mais 15 L de água.'));
+    player.appendChild(c);
+    var b=el('button','btn','Voltar para a limpeza'); b.type='button'; b.addEventListener('click',exit);
+    var nav=el('div','cp-nav'); nav.appendChild(b); player.appendChild(nav);
+    cur=null; badge();
+  }
+
+  renderList();
+  // retomar uma limpeza em andamento
+  var run=get(KEY_RUN,null);
+  if(run&&byId[run.id]){
+    var note=el('div','callout clean-resume');
+    note.innerHTML='Você parou em <b>'+byId[run.id].titulo+'</b>, passo '+(run.i+1)+'. ';
+    var b=el('button','btn','Continuar'); b.type='button';
+    b.addEventListener('click',function(){note.remove();start(run.id,run.i);});
+    var x=el('button','btn ghost','Descartar'); x.type='button';
+    x.addEventListener('click',function(){try{localStorage.removeItem(KEY_RUN);}catch(e){}note.remove();});
+    var bb=el('div','btns'); bb.appendChild(b); bb.appendChild(x); note.appendChild(bb);
+    root.insertBefore(note,listBox);
+  }
 })();
 </script>
 <script>
